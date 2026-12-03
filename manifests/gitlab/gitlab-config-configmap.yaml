@@ -94,8 +94,8 @@ data:
 
     # identities.provider holds 'Authentik' for the generic provider: keep args.name.
     gitlab_rails['omniauth_enabled'] = true
-    gitlab_rails['omniauth_allow_single_sign_on'] = []
-    gitlab_rails['omniauth_block_auto_created_users'] = true
+    gitlab_rails['omniauth_allow_single_sign_on'] = ['Authentik']
+    gitlab_rails['omniauth_block_auto_created_users'] = false
     gitlab_rails['omniauth_auto_link_user'] = []
     gitlab_rails['omniauth_providers'] = [
       { name: 'github', label: 'GitHub', app_id: ENV['OAUTH_GITHUB_API_KEY'], app_secret: ENV['OAUTH_GITHUB_APP_SECRET'],
@@ -109,6 +109,8 @@ data:
                                   authorize_url: '/application/o/authorize/', token_url: '/application/o/token/',
                                   end_session_endpoint: '/application/o/gitlab/end-session/' },
                 user_response_structure: { id_path: 'sub', attributes: { uid: 'sub', name: 'name', email: 'email' } },
+                # Authentik's nickname is the CILogon URL; take new usernames from the email instead.
+                gitlab_username_claim: 'email',
                 authorize_params: { scope: 'openid profile email' }, label: 'Authentik', name: 'Authentik' } },
     ]
 
