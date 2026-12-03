@@ -108,9 +108,10 @@ data:
         args: { client_options: { site: 'https://authentik.nrp-nautilus.io', user_info_url: '/application/o/userinfo/',
                                   authorize_url: '/application/o/authorize/', token_url: '/application/o/token/',
                                   end_session_endpoint: '/application/o/gitlab/end-session/' },
-                user_response_structure: { id_path: 'sub', attributes: { uid: 'sub', name: 'name', email: 'email' } },
                 # Authentik's nickname is the CILogon URL; take new usernames from the email instead.
-                gitlab_username_claim: 'email',
+                # (gitlab_username_claim has no effect on an oauth2_generic provider that is renamed in args.)
+                user_response_structure: { id_path: 'sub', attributes: { uid: 'sub', name: 'name', email: 'email',
+                                                                         username: 'email' } },
                 authorize_params: { scope: 'openid profile email' }, label: 'Authentik', name: 'Authentik' } },
     ]
 
