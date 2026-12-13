@@ -19,6 +19,7 @@ spec:
               values:
                 - us-west
   numberOfInstances: 4
+  podPriorityClassName: owner
   postgresql:
     parameters:
       shared_buffers: 2GB
