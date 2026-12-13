@@ -170,6 +170,7 @@ spec:
             - mountPath: /etc/docker/registry
               name: config
       dnsPolicy: ClusterFirst
+      priorityClassName: owner
       restartPolicy: Always
       schedulerName: default-scheduler
       securityContext: {}

@@ -98,6 +98,7 @@ spec:
           terminationMessagePath: /dev/termination-log
           terminationMessagePolicy: File
       dnsPolicy: ClusterFirst
+      priorityClassName: owner
       restartPolicy: Always
       schedulerName: default-scheduler
       securityContext: {}

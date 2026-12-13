@@ -32,6 +32,7 @@ spec:
         nrp-nautilus.io/runner-config-revision: "4"
     spec:
       serviceAccountName: gitlab-runner-kata
+      priorityClassName: owner
       affinity:
         nodeAffinity:
           requiredDuringSchedulingIgnoredDuringExecution:

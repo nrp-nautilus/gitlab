@@ -256,6 +256,7 @@ spec:
             - mountPath: /ssh-host-keys
               name: ssh-host-keys
               readOnly: true
+      priorityClassName: owner
       restartPolicy: Always
       schedulerName: default-scheduler
       securityContext: {}

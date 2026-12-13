@@ -110,6 +110,7 @@ spec:
             - mountPath: /tmp
               name: tmp
       dnsPolicy: ClusterFirst
+      priorityClassName: owner
       restartPolicy: Always
       schedulerName: default-scheduler
       securityContext:
